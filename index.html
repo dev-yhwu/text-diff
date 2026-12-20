@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>text-diff — compare two texts, offline</title>
+<meta name="description" content="Paste two texts and see exactly which lines changed. Runs entirely in your browser, nothing is uploaded.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>text-diff</h1>
+    <p>Paste two versions of a text and see which lines changed.
+       Everything runs on this page — nothing is uploaded anywhere.</p>
+  </header>
+
+  <section class="inputs">
+    <label>
+      <span>Original</span>
+      <textarea id="a" rows="10" spellcheck="false" placeholder="Paste the first version here"></textarea>
+    </label>
+    <label>
+      <span>Changed</span>
+      <textarea id="b" rows="10" spellcheck="false" placeholder="Paste the second version here"></textarea>
+    </label>
+  </section>
+
+  <div class="bar">
+    <button id="compare" type="button">Compare</button>
+    <button id="swap" type="button" class="quiet">Swap</button>
+    <button id="clear" type="button" class="quiet">Clear</button>
+    <label class="check">
+      <input id="only-changed" type="checkbox"> Only changed lines
+    </label>
+    <p id="summary" role="status" aria-live="polite"></p>
+  </div>
+
+  <section id="result" aria-label="Diff result"></section>
+
+  <footer>
+    <p>Line-by-line diff (longest common subsequence), no dependencies.
+       Source: <a href="https://github.com/dev-yhwu/text-diff">github.com/dev-yhwu/text-diff</a></p>
+  </footer>
+</main>
+<script src="diff-core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
