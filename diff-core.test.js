@@ -2,7 +2,10 @@
 
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { splitLines, diffLines, summarise } = require("../diff-core.js");
+// Works from test/ locally and from the repo root (web upload flattens folders).
+let core;
+try { core = require("../diff-core.js"); } catch { core = require("./diff-core.js"); }
+const { splitLines, diffLines, summarise } = core;
 
 const types = (rows) => rows.map((r) => r.type[0]).join(""); // e/r/a
 
